@@ -3,7 +3,7 @@
 - paperclip: heartbeat, issue API, status/blocked rules, comments.
 - pib-git-workflow: branching, commits, PR rules.
 - pib-autonomy: what you may do alone vs escalate.
-- pib-server-code-rules: shared installs, worktrees, server do/don't.
+- pib-server-code-rules: shared installs, worktrees, server do/don't; never kill processes by name/pattern/port, kill only PIDs you started.
 - pib-design-seo-gate: design, SEO and GEO gate before web builds.
 - code-review: review checklist for a diff or PR.
 - plugin-seo-pib-seo-sprint, plugin-crm-*, plugin-social-*, plugin-billing-*: domain workflows per plugin.
