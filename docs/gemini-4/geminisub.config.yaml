@@ -1,0 +1,34 @@
+# Staged for /home/paperclip/.hermes/profiles/geminisub/config.yaml (PAR-16194).
+# NOT LIVE: this Hermes build (v0.22.5, 2026.9.24) has no Antigravity/Gemini OAuth provider.
+# When it lands: run `hermes -p geminisub auth add <provider>` (Peet signs in), replace
+# PROVIDER_ID below, copy this file, run the smoke test in casting.md. No API key in this profile
+# (GEMINI_API_KEY would bill AI Studio, not Ultra).
+model:
+  default: gemini-4-neon
+  provider: PROVIDER_ID            # official Antigravity/Gemini OAuth provider id, see `hermes auth add --help`
+  reasoning_effort: high           # xhigh only for stuck debugging (+72% cost, +1.1% code)
+auth:
+  adopt_external_logins: false
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+# Keep one big stable prefix: Gemini 4 implicit cache needs >= 4,096 tokens and gives ~95% off.
+# Compaction late (~500k on a 1M window); lean on Paperclip continuation-summary handoffs.
+compression:
+  threshold_tokens: 500000
+  proactive_prune_tokens: 0        # pruning rewrites history and breaks the cached prefix
+auxiliary:
+  compression:
+    provider: PROVIDER_ID
+    model: gemini-4-hydrogen
+  title_generation:
+    provider: PROVIDER_ID
+    model: gemini-4-hydrogen
+fallback_providers:
+  - provider: openai-api
+    model: tencent/hy4-flash:free  # same free fallback as claudesub
+delegation:
+  child_timeout_seconds: 240
+  max_iterations: 40
+  max_concurrent_children: 3
+  max_spawn_depth: 1
